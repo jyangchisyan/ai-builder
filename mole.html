@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>打地鼠</title>
+    <link rel="stylesheet" href="mole.css" />
+  </head>
+  <body>
+    <main class="mole-app">
+      <header class="mole-header">
+        <div>
+          <p class="eyebrow">反應挑戰</p>
+          <h1>打地鼠</h1>
+        </div>
+        <div class="mole-stats">
+          <div><span>分數</span><strong id="score">0</strong></div>
+          <div><span>最佳</span><strong id="best">—</strong></div>
+          <div><span>秒數</span><strong id="time">30</strong></div>
+        </div>
+      </header>
+      <div class="mole-toolbar">
+        <p>三十秒內，地鼠冒出來就點下去。手機直接點洞口。</p>
+        <div>
+          <a href="index.html">回遊戲大廳</a>
+          <button id="restart" type="button">重來</button>
+          <button id="start" type="button">開始</button>
+        </div>
+      </div>
+      <section class="mole-wrap">
+        <div id="board" class="mole-board" role="grid" aria-label="打地鼠遊戲區"></div>
+        <div id="overlay" class="overlay">
+          <h2 id="overlay-title">準備打地鼠</h2>
+          <p id="overlay-text">三十秒內，地鼠冒出來就點下去。</p>
+          <button id="overlay-start" type="button">開始</button>
+        </div>
+      </section>
+      <p id="status" class="mole-status">按開始，三十秒內盡量打中地鼠</p>
+    </main>
+    <script src="js/mole-logic.js"></script>
+    <script src="js/mole-app.js"></script>
+  </body>
+</html>

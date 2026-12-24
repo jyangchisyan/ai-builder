@@ -1,0 +1,212 @@
+:root {
+  --ink: #2b2416;
+  --muted: #6d624c;
+  --accent: #c46b2c;
+  --grass: #6f8f3a;
+  --hole: #3d2a18;
+  --mole: #8a5a32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, #fff6e4 0, transparent 38%),
+    linear-gradient(180deg, #f4ecd8 0%, #e7dcc0 100%);
+  font-family: "Avenir Next", "PingFang TC", "Noto Sans TC", sans-serif;
+}
+
+.mole-app {
+  width: min(calc(100% - 32px), 460px);
+  margin: 0 auto;
+  padding: 32px 0 40px;
+}
+
+.mole-header,
+.mole-toolbar,
+.mole-stats,
+.mole-toolbar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.mole-stats > div {
+  min-width: 62px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+}
+
+.mole-stats span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.mole-stats strong { font-size: 20px; }
+
+.mole-toolbar {
+  margin: 16px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mole-toolbar p { margin: 0; }
+
+.mole-toolbar > div {
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+
+a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 13px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mole-wrap { position: relative; }
+
+.mole-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--grass);
+  box-shadow: 0 16px 36px rgba(70, 48, 24, 0.16);
+}
+
+.mole-hole {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 62%, #2a1b10 0 46%, #4a3320 47% 100%);
+}
+
+.mole-dirt {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 8%;
+  height: 26%;
+  border-radius: 50%;
+  background: #5a3b22;
+  z-index: 2;
+}
+
+.mole-body {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -78%;
+  height: 70%;
+  border-radius: 48% 48% 42% 42%;
+  background: #9a6438;
+  box-shadow: inset 0 -8px 0 #7a4b28;
+  transition: bottom 0.12s ease;
+  z-index: 1;
+}
+
+.mole-hole.is-up .mole-body { bottom: 16%; }
+
+.mole-eye {
+  position: absolute;
+  top: 28%;
+  width: 12%;
+  height: 12%;
+  border-radius: 50%;
+  background: #2b2416;
+}
+
+.mole-eye.left { left: 24%; }
+.mole-eye.right { right: 24%; }
+
+.mole-nose {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 16%;
+  height: 12%;
+  border-radius: 50%;
+  background: #f0b48a;
+  transform: translateX(-50%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(43, 36, 22, 0.72);
+  color: #fff8ee;
+  text-align: center;
+}
+
+.overlay[hidden] { display: none; }
+
+.overlay h2,
+.overlay p { margin: 0; }
+
+.mole-status {
+  min-height: 24px;
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .mole-app { padding-top: 20px; }
+
+  .mole-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mole-toolbar > div {
+    justify-content: flex-start;
+  }
+
+  .mole-board { gap: 8px; padding: 12px; }
+}
