@@ -1,0 +1,54 @@
+# ai-builder
+
+四款可直接在瀏覽器遊玩的靜態小遊戲：1024、貪吃蛇、彈珠台、打磚塊。不需安裝套件，用本機靜態伺服器開啟即可。
+
+![Logic tests](https://github.com/jyangchisyan/ai-builder/actions/workflows/logic-tests.yml/badge.svg)
+
+## 遊戲
+
+| 遊戲 | 頁面 | 玩法 |
+| --- | --- | --- |
+| 1024 | `index.html` | 4×4 棋盤。方向鍵或 WASD 移動，相同數字合成下一階。合成 1024 即過關，可選擇繼續。手機可在棋盤上滑動。 |
+| 貪吃蛇 | `snake.html` | 20×20 棋盤。按開始後用方向鍵或 WASD 移動，吃到果實得 10 分。撞牆或撞到自己結束。手機可在棋盤上滑動。 |
+| 彈珠台 | `pinball.html` | 空白鍵發射。`←` `→` 或 `A` `D` 控制左右擋板。手機點畫面左半或右半會發射並抬起對應擋板。共 3 球。 |
+| 打磚塊 | `breakout.html` | `←` `→` 或 `A` `D` 移動擋板，空白鍵或點畫面發球。手機可拖曳擋板。清完 40 塊磚過關，共 3 球。 |
+
+首頁 `index.html` 可連到另外三款遊戲。各遊戲頁都有回到 1024 的連結。
+
+## 本機執行
+
+需要 Python 3。在專案根目錄執行：
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+然後開啟：
+
+- 1024：http://127.0.0.1:8765/
+- 貪吃蛇：http://127.0.0.1:8765/snake.html
+- 彈珠台：http://127.0.0.1:8765/pinball.html
+- 打磚塊：http://127.0.0.1:8765/breakout.html
+
+## 測試
+
+需要 Node.js。邏輯測試不依賴額外套件：
+
+```bash
+node tests/logic.test.js
+node tests/snake-logic.test.js
+node tests/pinball-logic.test.js
+node tests/breakout-logic.test.js
+```
+
+通過時會分別印出 `logic tests passed`、`snake logic tests passed`、`pinball logic tests passed`、`breakout logic tests passed`。
+
+## GitHub Actions
+
+`.github/workflows/logic-tests.yml` 會在 push 與 pull request 時跑上述四份測試。
+
+## 檔案
+
+- 畫面：`index.html`、`snake.html`、`pinball.html`、`breakout.html` 與對應 CSS
+- 邏輯與操作：`js/`
+- 測試：`tests/`
