@@ -113,6 +113,19 @@ async function playMemory(page) {
   console.log("memory played");
 }
 
+async function playMole(page) {
+  await page.goto(BASE + "/mole.html", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".mole-hole");
+  const holes = page.locator(".mole-hole");
+  if ((await holes.count()) !== 9) fail("打地鼠不是 9 個洞");
+  await page.click("#overlay-start");
+  await page.waitForSelector(".mole-hole.is-up");
+  await page.locator(".mole-hole.is-up").first().click();
+  const score = Number(await page.locator("#score").innerText());
+  if (Number.isNaN(score) || score < 1) fail("打地鼠點中後分數沒有增加");
+  console.log("mole played");
+}
+
 async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -123,6 +136,7 @@ async function main() {
     await playBreakout(page);
     await playStarDodge(page);
     await playMemory(page);
+    await playMole(page);
     console.log("play games passed");
   } finally {
     await browser.close();
