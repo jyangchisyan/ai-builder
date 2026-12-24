@@ -8,24 +8,26 @@
 
 | 負責人 | 負責路徑 | 分支 | 狀態 | 下一步 |
 | --- | --- | --- | --- | --- |
-| Grok | `HANDOFF.md`、`README.md`、`.github/workflows/play-games.yml`、`tests/play-games.js` | `main` | 打地鼠已提交 | 提交 README／CI／HANDOFF，然後推送 |
+| Grok | `HANDOFF.md` | `main` | Pages 已上線 | 請開啟 `https://jyangchisyan.github.io/ai-builder/mole.html` 遊玩 |
 
 ## 共用鎖
 
-- 目前持有者：Grok
-- 鎖住的檔案：`HANDOFF.md`、`README.md`、`.github/workflows/play-games.yml`、`tests/play-games.js`
+- 目前持有者：無
+- 鎖住的檔案：無
 
 ## 進度
 
-- 已完成：新增打地鼠並提交為 `fce28ac`。首頁可進入這款遊戲。README 與 Play games Action 已改成七款遊戲。本機邏輯測試、play-games 與桌面／手機檢查已通過。
-- 未完成：README、Play games Action 與 HANDOFF 尚未提交。尚未推送。GitHub Pages 仍只涵蓋原本六款遊戲。
+- 已完成：打地鼠已提交。README 與 Play games 已改成七款遊戲。GitHub Pages 已上線打地鼠。
+- 未完成：無。
 - 改過的檔案：`index.html`、`mole.html`、`mole.css`、`js/mole-logic.js`、`js/mole-app.js`、`tests/mole-logic.test.js`、`README.md`、`.github/workflows/play-games.yml`、`tests/play-games.js`、`HANDOFF.md`
 - 跑過的檢查與結果：
-  - 分支 `main`，打地鼠提交 `fce28ac`，尚未推送。工作區還有未提交的 README、CI 與 HANDOFF 變更。
-  - `node tests/logic.test.js`、`node tests/snake-logic.test.js`、`node tests/pinball-logic.test.js`、`node tests/breakout-logic.test.js`、`node tests/star-dodge-logic.test.js`、`node tests/memory-logic.test.js`、`node tests/mole-logic.test.js` 皆通過。
-  - 本機 `NODE_PATH=/tmp/play-games-ci/node_modules node tests/play-games.js` 通過，輸出 `1024 played`、`snake played`、`pinball played`、`breakout played`、`star dodge played`、`memory played`、`mole played`、`play games passed`。
-  - 本機 `/`、`/mole.html`、`/mole.css`、`/js/mole-logic.js`、`/js/mole-app.js`、`/snake.html`、`/pinball.html`、`/breakout.html`、`/star-dodge.html`、`/memory.html` 皆為 HTTP 200。
-  - 桌面 1280×900：首頁有「打地鼠」，1024 可移動。打地鼠按開始後點中得分 1。重來回到分數 0、秒數 30。回遊戲大廳回到 1024。
-  - 手機 390×844：首頁入口與打地鼠棋盤都在畫面內。點中冒出的地鼠可以得分。
-- 下一步：提交 README、Play games Action 與 HANDOFF，然後推到 `origin/main`。
+  - 分支 `main`，提交 `fce28ac` 加入打地鼠，提交 `1748476` 更新 README 與 CI，皆已推到 `origin/main`。
+  - 本機 `node tests/logic.test.js`、`node tests/snake-logic.test.js`、`node tests/pinball-logic.test.js`、`node tests/breakout-logic.test.js`、`node tests/star-dodge-logic.test.js`、`node tests/memory-logic.test.js`、`node tests/mole-logic.test.js` 皆通過。
+  - 本機執行 `tests/play-games.js`，輸出 `1024 played`、`snake played`、`pinball played`、`breakout played`、`star dodge played`、`memory played`、`mole played`、`play games passed`。
+  - GitHub Actions `Play games` run `51567198883` 通過，對應提交 `1748476`。日誌含 `mole played` 與 `play games passed`。
+  - `pages build and deployment` run `51567196348` 通過，對應提交 `1748476`。
+  - 線上 `/`、`snake.html`、`pinball.html`、`breakout.html`、`star-dodge.html`、`memory.html`、`mole.html` 皆為 HTTP 200。
+  - 對線上站執行 `tests/play-games.js`，七款遊戲皆通過。
+  - 線上桌面與 390 寬手機畫面都看得到「打地鼠」，打地鼠可開始並點中得分。
+- 下一步：可開啟 `https://jyangchisyan.github.io/ai-builder/mole.html` 遊玩。
 - 交出的一方：Grok
