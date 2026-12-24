@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星際閃避</title>
+    <link rel="stylesheet" href="star-dodge.css" />
+  </head>
+  <body>
+    <main class="space-app">
+      <header class="space-header">
+        <div><p class="eyebrow">星域生存挑戰</p><h1>星際閃避</h1></div>
+        <div class="space-stats"><div><span>分數</span><strong id="score">0</strong></div><div><span>護盾</span><strong id="lives">3</strong></div></div>
+      </header>
+      <div class="space-toolbar">
+        <p>用 ← → 或 A / D 躲開隕石，撐越久分數越高。</p>
+        <div><a href="index.html">回遊戲大廳</a><button id="restart" type="button">重新出發</button></div>
+      </div>
+      <canvas id="field" width="420" height="640" aria-label="星際閃避遊戲區"></canvas>
+      <p id="status" class="space-status">按空白鍵或點畫面開始</p>
+    </main>
+    <script src="js/star-dodge-logic.js"></script>
+    <script src="js/star-dodge-app.js"></script>
+  </body>
+</html>
