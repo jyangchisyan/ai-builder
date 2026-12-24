@@ -8,21 +8,22 @@
 
 | 負責人 | 負責路徑 | 分支 | 狀態 | 下一步 |
 | --- | --- | --- | --- | --- |
-| Grok | `HANDOFF.md` | `main` | 已推送 | 請查看 Play games 工作流程 |
+| Grok | `README.md`、`HANDOFF.md` | `main` | Pages 已上線 | 把線上網址寫進 README 並推送 |
 
 ## 共用鎖
 
-- 目前持有者：無
-- 鎖住的檔案：無
+- 目前持有者：Grok
+- 鎖住的檔案：`README.md`、`HANDOFF.md`
 
 ## 進度
 
-- 已完成：GitHub Action 已改成直接執行四款小遊戲，並推到 GitHub。
-- 未完成：無。
-- 改過的檔案：`.github/workflows/play-games.yml`、`.github/workflows/logic-tests.yml`（刪除）、`tests/play-games.js`、`README.md`、`HANDOFF.md`
+- 已完成：GitHub Pages 已從 `main` 根目錄啟用。四款遊戲頁與 CSS、JS 都回傳 200，線上執行腳本也通過。
+- 未完成：README 的線上網址尚未提交。
+- 改過的檔案：`README.md`、`HANDOFF.md`
 - 跑過的檢查與結果：
-  - 分支 `main`，提交 `a02a607`，已推到 `origin/main`。
-  - 本機 `node tests/play-games.js` 通過，輸出 `1024 played`、`snake played`、`pinball played`、`breakout played`、`play games passed`。
-  - GitHub Actions `Play games` run `51517531624` 通過，對應提交 `a02a607`。日誌同樣出現上述五行輸出。
-- 下一步：可開啟 `https://github.com/jyangchisyan/ai-builder/actions/runs/51517531624` 查看這次執行。
+  - Pages 狀態 `built`，來源 `main` `/`，網址 `https://jyangchisyan.github.io/ai-builder/`。
+  - `/`、`snake.html`、`pinball.html`、`breakout.html` 與對應 CSS、JS 皆為 HTTP 200。
+  - 四頁標題分別為 `1024`、`貪吃蛇`、`彈珠台`、`打磚塊`。
+  - 對線上站執行 `tests/play-games.js`，輸出 `1024 played`、`snake played`、`pinball played`、`breakout played`、`play games passed`。
+- 下一步：提交 README 與 HANDOFF，推送後確認 Pages 重新建置完成。
 - 交出的一方：Grok

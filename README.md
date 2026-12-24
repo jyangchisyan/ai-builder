@@ -2,6 +2,8 @@
 
 四款可直接在瀏覽器遊玩的靜態小遊戲：1024、貪吃蛇、彈珠台、打磚塊。不需安裝套件，用本機靜態伺服器開啟即可。
 
+線上遊玩：https://jyangchisyan.github.io/ai-builder/
+
 ![Play games](https://github.com/jyangchisyan/ai-builder/actions/workflows/play-games.yml/badge.svg)
 
 ## 遊戲
@@ -14,6 +16,13 @@
 | 打磚塊 | `breakout.html` | `←` `→` 或 `A` `D` 移動擋板，空白鍵或點畫面發球。手機可拖曳擋板。清完 40 塊磚過關，共 3 球。 |
 
 首頁 `index.html` 可連到另外三款遊戲。各遊戲頁都有回到 1024 的連結。
+
+## GitHub Pages
+
+- 1024：https://jyangchisyan.github.io/ai-builder/
+- 貪吃蛇：https://jyangchisyan.github.io/ai-builder/snake.html
+- 彈珠台：https://jyangchisyan.github.io/ai-builder/pinball.html
+- 打磚塊：https://jyangchisyan.github.io/ai-builder/breakout.html
 
 ## 本機執行
 
