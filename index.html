@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1024</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">合併數字</p>
+          <h1>1024</h1>
+        </div>
+        <div class="scores">
+          <div class="score-box">
+            <span>分數</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-box">
+            <span>最佳</span>
+            <strong id="best">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p>方向鍵或 WASD 移動。相同數字會合成下一階。</p>
+        <button id="new-game" type="button">新局</button>
+      </div>
+
+      <section class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="1024 棋盤"></div>
+        <div id="overlay" class="overlay" hidden>
+          <h2 id="overlay-title"></h2>
+          <p id="overlay-text"></p>
+          <div class="overlay-actions">
+            <button id="keep-going" type="button">繼續</button>
+            <button id="retry" type="button">再來一局</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/logic.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
