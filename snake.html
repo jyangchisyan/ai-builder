@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>貪吃蛇</title>
+    <link rel="stylesheet" href="snake.css" />
+  </head>
+  <body>
+    <main class="snake-app">
+      <header class="snake-header">
+        <div>
+          <p class="eyebrow">經典街機</p>
+          <h1>貪吃蛇</h1>
+        </div>
+        <div class="score-box">
+          <span>分數</span>
+          <strong id="score">0</strong>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p>方向鍵或 WASD 移動，吃下果實並避開牆壁與自己。</p>
+        <div class="game-links">
+          <a class="game-link" href="index.html">回到 1024</a>
+          <button id="start" type="button">開始遊戲</button>
+        </div>
+      </div>
+
+      <section class="snake-wrap">
+        <div id="board" class="snake-board" role="img" aria-label="貪吃蛇遊戲棋盤"></div>
+        <div id="overlay" class="overlay">
+          <h2 id="overlay-title">準備好了嗎？</h2>
+          <p id="overlay-text">按開始遊戲，使用方向鍵或 WASD 操作。</p>
+          <button id="overlay-start" type="button">開始遊戲</button>
+        </div>
+      </section>
+    </main>
+    <script src="js/snake-logic.js"></script>
+    <script src="js/snake-app.js"></script>
+  </body>
+</html>
