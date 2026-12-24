@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>記憶翻牌</title>
+    <link rel="stylesheet" href="memory.css" />
+  </head>
+  <body>
+    <main class="memory-app">
+      <header class="memory-header">
+        <div>
+          <p class="eyebrow">翻牌配對</p>
+          <h1>記憶翻牌</h1>
+        </div>
+        <div class="memory-stats">
+          <div><span>步數</span><strong id="moves">0</strong></div>
+          <div><span>最佳</span><strong id="best">—</strong></div>
+        </div>
+      </header>
+      <div class="memory-toolbar">
+        <p>點兩張牌，找出相同圖案。全部配對完成即過關。</p>
+        <div>
+          <a href="index.html">回遊戲大廳</a>
+          <button id="restart" type="button">重新洗牌</button>
+        </div>
+      </div>
+      <section class="memory-wrap">
+        <div id="board" class="memory-board" role="grid" aria-label="記憶翻牌棋盤"></div>
+        <div id="overlay" class="overlay" hidden>
+          <h2>全部找到了</h2>
+          <p id="overlay-text"></p>
+          <button id="overlay-restart" type="button">再來一局</button>
+        </div>
+      </section>
+      <p id="status" class="memory-status">點兩張牌，找出相同的圖案</p>
+    </main>
+    <script src="js/memory-logic.js"></script>
+    <script src="js/memory-app.js"></script>
+  </body>
+</html>
