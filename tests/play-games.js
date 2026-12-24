@@ -99,6 +99,20 @@ async function playStarDodge(page) {
   console.log("star dodge played");
 }
 
+async function playMemory(page) {
+  await page.goto(BASE + "/memory.html", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".memory-card");
+  const cards = page.locator(".memory-card");
+  if ((await cards.count()) !== 16) fail("記憶翻牌不是 16 張牌");
+  await cards.nth(0).click();
+  await cards.nth(1).click();
+  const moves = await page.locator("#moves").innerText();
+  const opened = await page.locator(".memory-card.is-open").count();
+  if (moves !== "1") fail("記憶翻牌翻兩張後步數不是 1：" + moves);
+  if (opened < 2) fail("記憶翻牌翻兩張後沒有翻開");
+  console.log("memory played");
+}
+
 async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -108,6 +122,7 @@ async function main() {
     await playPinball(page);
     await playBreakout(page);
     await playStarDodge(page);
+    await playMemory(page);
     console.log("play games passed");
   } finally {
     await browser.close();
