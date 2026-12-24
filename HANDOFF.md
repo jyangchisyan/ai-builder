@@ -8,22 +8,24 @@
 
 | 負責人 | 負責路徑 | 分支 | 狀態 | 下一步 |
 | --- | --- | --- | --- | --- |
-| Grok | `README.md`、`HANDOFF.md` | `main` | Pages 已上線 | 把線上網址寫進 README 並推送 |
+| Grok | `HANDOFF.md` | `main` | Pages 已上線 | 請開啟 `https://jyangchisyan.github.io/ai-builder/` 遊玩 |
 
 ## 共用鎖
 
-- 目前持有者：Grok
-- 鎖住的檔案：`README.md`、`HANDOFF.md`
+- 目前持有者：無
+- 鎖住的檔案：無
 
 ## 進度
 
-- 已完成：GitHub Pages 已從 `main` 根目錄啟用。四款遊戲頁與 CSS、JS 都回傳 200，線上執行腳本也通過。
-- 未完成：README 的線上網址尚未提交。
+- 已完成：GitHub Pages 已開啟。四款遊戲可在 github.io 遊玩。README 已寫上線上網址。
+- 未完成：無。
 - 改過的檔案：`README.md`、`HANDOFF.md`
 - 跑過的檢查與結果：
-  - Pages 狀態 `built`，來源 `main` `/`，網址 `https://jyangchisyan.github.io/ai-builder/`。
-  - `/`、`snake.html`、`pinball.html`、`breakout.html` 與對應 CSS、JS 皆為 HTTP 200。
-  - 四頁標題分別為 `1024`、`貪吃蛇`、`彈珠台`、`打磚塊`。
+  - 分支 `main`，提交 `a39bef5`，已推到 `origin/main`。
+  - Pages 網址 `https://jyangchisyan.github.io/ai-builder/`，來源 `main` `/`。
+  - `pages build and deployment` run `51518459157` 通過，對應提交 `a39bef5`。
+  - `/`、`snake.html`、`pinball.html`、`breakout.html` 皆為 HTTP 200。
   - 對線上站執行 `tests/play-games.js`，輸出 `1024 played`、`snake played`、`pinball played`、`breakout played`、`play games passed`。
-- 下一步：提交 README 與 HANDOFF，推送後確認 Pages 重新建置完成。
+  - GitHub Actions `Play games` run `51518460518` 通過，對應提交 `a39bef5`。
+- 下一步：可開啟 `https://jyangchisyan.github.io/ai-builder/` 遊玩。
 - 交出的一方：Grok
