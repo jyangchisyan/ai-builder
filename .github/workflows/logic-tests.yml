@@ -1,0 +1,20 @@
+name: Logic tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run logic tests
+        run: |
+          node tests/logic.test.js
+          node tests/snake-logic.test.js
+          node tests/pinball-logic.test.js
+          node tests/breakout-logic.test.js

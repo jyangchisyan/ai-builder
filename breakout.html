@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>打磚塊</title>
+    <link rel="stylesheet" href="breakout.css" />
+  </head>
+  <body>
+    <main class="breakout-app">
+      <header class="breakout-header">
+        <div>
+          <p class="eyebrow">經典街機</p>
+          <h1>打磚塊</h1>
+        </div>
+        <div class="breakout-stats">
+          <div><span>分數</span><strong id="score">0</strong></div>
+          <div><span>球數</span><strong id="lives">3</strong></div>
+        </div>
+      </header>
+      <div class="breakout-toolbar">
+        <p>← → 或 A / D 移動擋板，空白鍵發球。手機可拖曳擋板。</p>
+        <div>
+          <a href="index.html">回到 1024</a>
+          <button id="restart" type="button">重新開始</button>
+        </div>
+      </div>
+      <section class="breakout-wrap">
+        <canvas id="table" width="420" height="560" aria-label="打磚塊遊戲區"></canvas>
+        <div id="overlay" class="overlay" hidden>
+          <h2 id="overlay-title"></h2>
+          <p id="overlay-text"></p>
+          <button id="overlay-restart" type="button">再來一局</button>
+        </div>
+      </section>
+      <p id="status" class="status">按空白鍵或點畫面發球</p>
+    </main>
+    <script src="js/breakout-logic.js"></script>
+    <script src="js/breakout-app.js"></script>
+  </body>
+</html>
