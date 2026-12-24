@@ -2,7 +2,7 @@
 
 四款可直接在瀏覽器遊玩的靜態小遊戲：1024、貪吃蛇、彈珠台、打磚塊。不需安裝套件，用本機靜態伺服器開啟即可。
 
-![Logic tests](https://github.com/jyangchisyan/ai-builder/actions/workflows/logic-tests.yml/badge.svg)
+![Play games](https://github.com/jyangchisyan/ai-builder/actions/workflows/play-games.yml/badge.svg)
 
 ## 遊戲
 
@@ -45,7 +45,7 @@ node tests/breakout-logic.test.js
 
 ## GitHub Actions
 
-`.github/workflows/logic-tests.yml` 會在 push 與 pull request 時跑上述四份測試。
+`.github/workflows/play-games.yml` 會在 push 與 pull request 時啟動靜態伺服器，用 Chromium 打開四款遊戲並實際操作：1024 移動棋盤、貪吃蛇開始並移動、彈珠台發射、打磚塊發球。
 
 ## 檔案
 

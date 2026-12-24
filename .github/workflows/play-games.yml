@@ -1,0 +1,29 @@
+name: Play games
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: |
+          npm install --no-fund --no-audit playwright
+          npx playwright install --with-deps chromium
+      - name: Start game server
+        run: python3 -m http.server 8765 --bind 127.0.0.1 &
+      - name: Wait for server
+        run: |
+          for i in $(seq 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:8765/ && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Play the four games
+        run: node tests/play-games.js
