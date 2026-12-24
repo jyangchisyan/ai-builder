@@ -78,6 +78,27 @@ async function playBreakout(page) {
   console.log("breakout played");
 }
 
+async function playStarDodge(page) {
+  await page.goto(BASE + "/star-dodge.html", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#field");
+  const before = await page.locator("#status").innerText();
+  await page.keyboard.press("Space");
+  await page.waitForFunction(() => document.getElementById("status").textContent.includes("隕石"));
+  await page.keyboard.down("ArrowLeft");
+  await page.waitForTimeout(280);
+  await page.keyboard.up("ArrowLeft");
+  await page.keyboard.down("d");
+  await page.waitForTimeout(280);
+  await page.keyboard.up("d");
+  const lives = await page.locator("#lives").innerText();
+  const score = Number(await page.locator("#score").innerText());
+  const status = await page.locator("#status").innerText();
+  if (status === before) fail("星際閃避開始後狀態沒有改變");
+  if (!["1", "2", "3"].includes(lives)) fail("星際閃避護盾異常：" + lives);
+  if (Number.isNaN(score) || score <= 0) fail("星際閃避分數沒有增加");
+  console.log("star dodge played");
+}
+
 async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -86,6 +107,7 @@ async function main() {
     await playSnake(page);
     await playPinball(page);
     await playBreakout(page);
+    await playStarDodge(page);
     console.log("play games passed");
   } finally {
     await browser.close();

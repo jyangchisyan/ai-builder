@@ -25,5 +25,5 @@ jobs:
             sleep 1
           done
           exit 1
-      - name: Play the four games
+      - name: Play the five games
         run: node tests/play-games.js
